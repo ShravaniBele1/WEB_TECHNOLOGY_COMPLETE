@@ -1,0 +1,33 @@
+SQL is used to communicate with relational database
+
+mysql, postegre databasesql, mysql server
+
+what is store procedure , view 
+
+Activity - 
+imp command for 
+create table
+insert data
+update data
+delete data
+
+create table students(name int , rollno varchar(20) , branch char(20))
+insert into students 
+update name
+
+WebSocket ->it is used for continuous connection between client  and serverRes
+it allows us real time communication, HTTP -> Client Request ,Response
+example -> chat app , whatsapp ,live stock updates, online gamming , notification
+
+npm install ws
+
+
+what is ORM(Object relational mapping)->
+instead of writing SQL queries we use js object
+without orm -> select * from student
+with orm -> student.findall
+
+
+Activity -> 
+1> deep study websocket 
+2> understand websocket with example 
