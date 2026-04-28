@@ -1,0 +1,53 @@
+<div class="container" [ngClass]="selectedMood">
+
+  <!-- Title -->
+  <h1 class="title">Mood-Based Recipe Finder</h1>
+
+  <!-- Mood Buttons -->
+  <div class="mood-buttons">
+    <button (click)="selectMood('lazy')">Lazy</button>
+    <button (click)="selectMood('energetic')">Energetic</button>
+    <button (click)="selectMood('stressed')">Stressed</button>
+    <button (click)="selectMood('romantic')">Romantic</button>
+    <button (click)="selectMood('sad')">Sad</button>
+  </div>
+
+  <!-- Recipe Cards -->
+  <div class="recipes" *ngIf="recipes.length > 0">
+    <div class="card" *ngFor="let r of recipes" (click)="viewRecipe(r)">
+      <h3>{{ r.name }}</h3>
+      <p>{{ r.ingredients.length }} ingredients</p>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="recipes.length === 0" class="empty">
+    <p>Select a mood to explore recipes</p>
+  </div>
+
+  <!-- Recipe Details -->
+  <div class="details" *ngIf="selectedRecipe">
+
+    <h2>{{ selectedRecipe.name }}</h2>
+
+    <div class="section">
+      <h3>Ingredients</h3>
+      <ul>
+        <li *ngFor="let i of selectedRecipe.ingredients">
+          {{ i }}
+        </li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h3>Steps</h3>
+      <ol>
+        <li *ngFor="let s of selectedRecipe.steps">
+          {{ s }}
+        </li>
+      </ol>
+    </div>
+
+  </div>
+
+</div>
